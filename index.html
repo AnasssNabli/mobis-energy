@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOBIS ENERGY — Expertise technique stations-service au Maroc</title>
+    <meta
+      name="description"
+      content="MOBIS ENERGY : maintenance, électricité, tuyauterie, équipements et systèmes de gestion carburant pour stations-service et sites industriels. Ateliers mobiles sur tout le Maroc."
+    />
+    <meta name="theme-color" content="#111110" />
+    <meta property="og:title" content="MOBIS ENERGY — Service Station Solutions" />
+    <meta
+      property="og:description"
+      content="Maintenance, travaux électriques, tuyauterie, équipements et gestion carburant pour stations-service. Interventions sur tout le territoire marocain."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/img/hero-1200.webp" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/img/hero.webp" imagesrcset="/img/hero-1200.webp 1200w, /img/hero.webp 2400w" imagesizes="120vw" />
+    <script>
+      // Gate entrance animations behind JS; fail open if the bundle never boots.
+      document.documentElement.classList.add('js');
+      setTimeout(function () {
+        if (!window.__mobisReady) document.documentElement.classList.remove('js');
+      }, 4000);
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- ───────────── NAV ───────────── -->
+    <header class="nav" id="nav">
+      <div class="nav__inner">
+        <a class="brand" href="#top" aria-label="MOBIS ENERGY — accueil">
+          <img class="brand__mark" src="/img/mark.svg" alt="" width="66" height="28" />
+          <img class="brand__word" src="/img/wordmark.svg" alt="Mobis Energy" width="177" height="27" />
+        </a>
+
+        <nav class="nav__links" aria-label="Navigation principale">
+          <span class="nav__pill" aria-hidden="true"></span>
+          <a href="#apropos">À propos</a>
+          <a href="#expertises">Expertises</a>
+          <a href="#b2b">Solutions B2B</a>
+          <a href="#presence">Présence</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <a class="btn btn--gold btn--sm nav__cta" href="#contact" data-magnetic>
+          <span class="btn__label" data-text="Nous contacter"><span>Nous contacter</span></span>
+          <span class="btn__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500" /></svg></span>
+        </a>
+
+        <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" aria-hidden="true">
+      <nav class="menu__links" aria-label="Menu mobile">
+        <a href="#apropos"><i>01</i>À propos</a>
+        <a href="#expertises"><i>02</i>Expertises</a>
+        <a href="#b2b"><i>03</i>Solutions B2B</a>
+        <a href="#presence"><i>04</i>Présence nationale</a>
+        <a href="#contact"><i>05</i>Contact</a>
+      </nav>
+      <div class="menu__foot">
+        <a href="tel:+212661999541">+212 6 61 99 95 41</a>
+        <a href="mailto:i.snoussy@mobis-energy.ma">i.snoussy@mobis-energy.ma</a>
+      </div>
+    </div>
+
+    <main id="contenu">
+      <!-- ───────────── HERO ───────────── -->
+      <section class="hero" id="top">
+        <div class="hero__bg" aria-hidden="true">
+          <img
+            src="/img/hero.webp"
+            srcset="/img/hero-1200.webp 1200w, /img/hero.webp 2400w"
+            sizes="120vw"
+            alt=""
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="hero__shade" aria-hidden="true"></div>
+
+        <div class="hero__inner wrap">
+          <p class="eyebrow hero__eyebrow" data-hero>
+            <span class="eyebrow__bar"></span>Service Station Solutions<span class="eyebrow__sep">/</span>Casablanca, Maroc
+          </p>
+
+          <h1 class="hero__title" data-split>
+            L’expertise technique qui maintient vos <em>stations en service.</em>
+          </h1>
+
+          <div class="hero__row">
+            <p class="hero__lead" data-hero>
+              Maintenance, électricité, tuyauterie, équipements et gestion carburant&nbsp;: nous accompagnons les
+              exploitants de stations-service et les sites industriels, partout au Maroc.
+            </p>
+            <div class="hero__actions" data-hero>
+              <a class="btn btn--gold" href="#contact" data-magnetic>
+                <span class="btn__label" data-text="Demander une intervention"><span>Demander une intervention</span></span>
+                <span class="btn__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500" /></svg></span>
+              </a>
+              <a class="btn btn--glass" href="#expertises" data-magnetic>
+                <span class="btn__label" data-text="Nos expertises"><span>Nos expertises</span></span>
+                <span class="btn__icon btn__icon--down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="wrap">
+          <ul class="facts glass" data-hero data-spot aria-label="Nos engagements">
+            <li>
+              <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.700 6.300a4 4 0 0 0-5.400 5.200L3 17.800 6.200 21l6.300-6.300a4 4 0 0 0 5.200-5.400l-2.600 2.600-2.500-.5-.5-2.500 2.600-2.600Z" /></svg></span>
+              <div>
+                <strong>Expertise technique</strong>
+                <p>Stations-service, toutes marques d’équipements.</p>
+              </div>
+            </li>
+            <li>
+              <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" /></svg></span>
+              <div>
+                <strong>Réactivité</strong>
+                <p>Ateliers mobiles et interventions rapides sur site.</p>
+              </div>
+            </li>
+            <li>
+              <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12.500l9 5 9-5M3 17l9 5 9-5" /></svg></span>
+              <div>
+                <strong>Solutions complètes</strong>
+                <p>De la cuve au système de gestion carburant.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ───────────── RÉFÉRENCES ───────────── -->
+      <section class="refs" aria-labelledby="refs-title">
+        <div class="refs__glow" aria-hidden="true"></div>
+        <div class="refs__grid" aria-hidden="true"></div>
+
+        <div class="wrap refs__head">
+          <p class="eyebrow eyebrow--center" data-reveal><span class="eyebrow__bar"></span>Nos références<span class="eyebrow__bar"></span></p>
+          <h2 class="h2 h2--md" id="refs-title" data-split>Les grands noms de l’énergie nous confient <em>leurs installations.</em></h2>
+        </div>
+
+        <div class="refs__band">
+          <span class="beam" aria-hidden="true"></span>
+          <div class="marquee" data-marquee>
+            <ul class="marquee__track">
+              <li class="ref" style="--h: 58px"><img src="/img/refs/winxo.png" alt="Winxo" loading="lazy" /><img class="ref__c" src="/img/refs/winxo-color.png" alt="" loading="lazy" /></li>
+              <li class="ref" style="--h: 60px"><img src="/img/refs/afriquia.png" alt="Afriquia" loading="lazy" /><img class="ref__c" src="/img/refs/afriquia-color.png" alt="" loading="lazy" /></li>
+              <li class="ref" style="--h: 60px"><img src="/img/refs/moove.png" alt="Moove Oil" loading="lazy" /><img class="ref__c" src="/img/refs/moove-color.png" alt="" loading="lazy" /></li>
+              <li class="ref" style="--h: 46px"><img src="/img/refs/tanger-alliance.png" alt="Tanger Alliance" loading="lazy" /><img class="ref__c" src="/img/refs/tanger-alliance-color.png" alt="" loading="lazy" /></li>
+              <li class="ref" style="--h: 60px"><img src="/img/refs/link-energy.png" alt="Link Energy" loading="lazy" /><img class="ref__c" src="/img/refs/link-energy-color.png" alt="" loading="lazy" /></li>
+              <li class="ref" style="--h: 38px"><img src="/img/refs/petromin.png" alt="Petromin Oils" loading="lazy" /><img class="ref__c" src="/img/refs/petromin-color.png" alt="" loading="lazy" /></li>
+              <li class="ref" style="--h: 46px"><img src="/img/refs/petrofib.png" alt="Petrofib" loading="lazy" /><img class="ref__c" src="/img/refs/petrofib-color.png" alt="" loading="lazy" /></li>
+              <li class="ref" style="--h: 36px"><img src="/img/refs/anh.png" alt="ANH — Atlas Nord Hydrocarbures" loading="lazy" /><img class="ref__c" src="/img/refs/anh-color.png" alt="" loading="lazy" /></li>
+              <li class="ref" style="--h: 27px"><img src="/img/refs/bl-harbert.png" alt="BL Harbert International" loading="lazy" /><img class="ref__c" src="/img/refs/bl-harbert-color.png" alt="" loading="lazy" /></li>
+            </ul>
+          </div>
+          <span class="beam beam--rev" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <!-- ───────────── À PROPOS ───────────── -->
+      <section class="about" id="apropos">
+        <div class="wrap about__grid">
+          <div class="about__text">
+            <p class="eyebrow" data-reveal><span class="eyebrow__bar"></span>Qui nous sommes</p>
+            <h2 class="h2" data-split>
+              Le partenaire technique des <em>stations-service</em> marocaines.
+            </h2>
+            <p class="lead" data-reveal>
+              MOBIS ENERGY est spécialisée dans les solutions techniques pour stations-service. Forte d’une solide
+              expérience terrain, l’entreprise intervient dans la maintenance des équipements, les travaux électriques
+              et de tuyauterie, ainsi que la fourniture d’équipements et de solutions de gestion du carburant.
+            </p>
+            <div class="about__cols">
+              <p data-reveal>
+                Grâce à une approche orientée performance et fiabilité, nous accompagnons les exploitants de
+                stations-service et les clients industriels dans l’optimisation de leurs installations.
+              </p>
+              <p data-reveal>
+                Notre organisation s’appuie sur des ateliers mobiles couvrant l’ensemble du territoire, y compris les
+                zones éloignées et les provinces du Sud, pour des interventions rapides et efficaces.
+              </p>
+            </div>
+          </div>
+
+          <figure class="collage" data-reveal>
+            <div class="collage__clip">
+              <div class="collage__col"><img src="/img/terrain-site.webp" alt="Station privée avec cuve et distributeur sur un site industriel" loading="lazy" data-parallax="-6" /></div>
+              <div class="collage__col"><img src="/img/terrain-volucompteur.webp" alt="Technicien MOBIS ENERGY intervenant sur un volucompteur en station-service" loading="lazy" data-parallax="6" /></div>
+              <div class="collage__col"><img src="/img/terrain-cuve.webp" alt="Technicien MOBIS ENERGY inspectant une cuve carburant" loading="lazy" data-parallax="-4" /></div>
+            </div>
+            <figcaption>
+              <span class="collage__tag">Sur le terrain</span>
+              Nos équipes en intervention&nbsp;: volucompteurs, cuves et stations privées.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="wrap">
+          <dl class="stats glass" data-reveal data-spot>
+            <div class="stat">
+              <dt><span data-count="6">06</span></dt>
+              <dd>pôles d’expertise, de la maintenance à la gestion carburant</dd>
+            </div>
+            <div class="stat">
+              <dt><span data-count="12">12</span><small>/12</small></dt>
+              <dd>régions du Royaume couvertes par nos ateliers mobiles</dd>
+            </div>
+            <div class="stat">
+              <dt><span data-count="9">09</span></dt>
+              <dd>références de premier plan dans la distribution et l’industrie</dd>
+            </div>
+            <div class="stat">
+              <dt class="stat__word">Multimarques</dt>
+              <dd>volucompteurs, pièces et équipements de toutes marques</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ───────────── EXPERTISES ───────────── -->
+      <section class="xp" id="expertises" aria-labelledby="xp-title">
+        <div class="xp__glow" aria-hidden="true"></div>
+        <div class="wrap">
+          <header class="xp__head">
+            <div>
+              <p class="eyebrow" data-reveal><span class="eyebrow__bar"></span>Nos expertises</p>
+              <h2 class="h2" id="xp-title" data-split>Quatre métiers, <em>un seul interlocuteur.</em></h2>
+            </div>
+            <p class="xp__hint" data-reveal><span class="xp__hint-dot" aria-hidden="true"></span>Survolez un métier pour l’explorer</p>
+          </header>
+
+          <ol class="panels" data-panels data-reveal>
+            <li class="panel is-active">
+              <img class="panel__bg" src="/img/svc-maintenance.webp" srcset="/img/svc-maintenance-1200.webp 1200w, /img/svc-maintenance.webp 2400w" sizes="(min-width: 1000px) 62vw, 100vw" alt="" loading="lazy" />
+              <span class="panel__shade" aria-hidden="true"></span>
+              <button class="panel__tab" type="button" aria-expanded="true" aria-controls="xp-1">
+                <span class="panel__num">01</span>
+                <span class="panel__label">Maintenance &amp; services</span>
+                <span class="panel__more" aria-hidden="true"><i>Explorer</i><span class="panel__plus"></span></span>
+              </button>
+              <div class="panel__body" id="xp-1">
+                <div class="panel__inner">
+                  <p class="panel__kicker"><span>01</span>Maintenance</p>
+                  <h3 class="panel__title">Maintenance &amp; services techniques</h3>
+                  <p class="panel__lead">Vos équipements disponibles, vos pistes ouvertes&nbsp;: préventif, correctif et dépannage sur site.</p>
+                  <ul class="panel__list">
+                    <li>Maintenance préventive et corrective de l’ensemble des équipements</li>
+                    <li>Entretien et réparation de tous types de volucompteurs</li>
+                    <li>Compresseurs, vidangeurs, bornes d’air et machines à laver</li>
+                    <li>Installations électriques&nbsp;: câblage, coffrets, mise en service, dépannage</li>
+                    <li>Tuyauterie, totems, signalétique et systèmes d’éclairage</li>
+                    <li>Interventions techniques rapides sur site</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+
+            <li class="panel">
+              <img class="panel__bg" src="/img/svc-electricite.webp" srcset="/img/svc-electricite-1200.webp 1200w, /img/svc-electricite.webp 2400w" sizes="(min-width: 1000px) 62vw, 100vw" alt="" loading="lazy" />
+              <span class="panel__shade" aria-hidden="true"></span>
+              <button class="panel__tab" type="button" aria-expanded="false" aria-controls="xp-2">
+                <span class="panel__num">02</span>
+                <span class="panel__label">Travaux &amp; électricité</span>
+                <span class="panel__more" aria-hidden="true"><i>Explorer</i><span class="panel__plus"></span></span>
+              </button>
+              <div class="panel__body" id="xp-2">
+                <div class="panel__inner">
+                  <p class="panel__kicker"><span>02</span>Électricité</p>
+                  <h3 class="panel__title">Travaux techniques &amp; électricité</h3>
+                  <p class="panel__lead">De l’étude à la mise en service, des installations électriques pensées pour la station-service.</p>
+                  <ul class="panel__list">
+                    <li>Conception et réalisation d’installations électriques pour stations-service</li>
+                    <li>Installation et câblage des équipements</li>
+                    <li>Fourniture et installation de coffrets électriques</li>
+                    <li>Mise en service des installations électriques</li>
+                    <li>Diagnostic et dépannage des systèmes électriques</li>
+                    <li>Mise à niveau et mise en conformité de l’existant</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+
+            <li class="panel">
+              <img class="panel__bg" src="/img/svc-tuyauterie.webp" srcset="/img/svc-tuyauterie-1200.webp 1200w, /img/svc-tuyauterie.webp 2400w" sizes="(min-width: 1000px) 62vw, 100vw" alt="" loading="lazy" />
+              <span class="panel__shade" aria-hidden="true"></span>
+              <button class="panel__tab" type="button" aria-expanded="false" aria-controls="xp-3">
+                <span class="panel__num">03</span>
+                <span class="panel__label">Tuyauterie</span>
+                <span class="panel__more" aria-hidden="true"><i>Explorer</i><span class="panel__plus"></span></span>
+              </button>
+              <div class="panel__body" id="xp-3">
+                <div class="panel__inner">
+                  <p class="panel__kicker"><span>03</span>Réseaux carburant</p>
+                  <h3 class="panel__title">Tuyauterie</h3>
+                  <p class="panel__lead">Des réseaux carburant étanches, conformes et durables, de la fourniture aux essais.</p>
+                  <ul class="panel__list">
+                    <li>Fourniture de tuyauterie en PEHD (KPS et NUPI)</li>
+                    <li>Conception et réalisation des réseaux de tuyauterie carburant</li>
+                    <li>Accessoires&nbsp;: vannes, filtres, clapets, raccords…</li>
+                    <li>Tests d’étanchéité et mise en service des réseaux</li>
+                    <li>Maintenance et réparation des installations existantes</li>
+                    <li>Mise en conformité selon les exigences techniques</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+
+            <li class="panel">
+              <img class="panel__bg" src="/img/svc-produits.webp" srcset="/img/svc-produits-1200.webp 1200w, /img/svc-produits.webp 2400w" sizes="(min-width: 1000px) 62vw, 100vw" alt="" loading="lazy" />
+              <span class="panel__shade" aria-hidden="true"></span>
+              <button class="panel__tab" type="button" aria-expanded="false" aria-controls="xp-4">
+                <span class="panel__num">04</span>
+                <span class="panel__label">Produits &amp; équipements</span>
+                <span class="panel__more" aria-hidden="true"><i>Explorer</i><span class="panel__plus"></span></span>
+              </button>
+              <div class="panel__body" id="xp-4">
+                <div class="panel__inner">
+                  <p class="panel__kicker"><span>04</span>Fourniture</p>
+                  <h3 class="panel__title">Produits &amp; équipements</h3>
+                  <p class="panel__lead">Une gamme complète pour équiper, entretenir et piloter votre station.</p>
+                  <ul class="panel__list">
+                    <li>Volucompteurs et pièces associées</li>
+                    <li>Pièces de rechange toutes marques</li>
+                    <li>Consommables&nbsp;: pistolets, flexibles, raccords, filtres, clapets</li>
+                    <li>Servicing&nbsp;: compresseurs, vidangeurs, bornes d’air, machines à laver</li>
+                    <li>Équipements pour stations privées et solutions B2B</li>
+                    <li>Systèmes de gestion carburant (FMS) et gestion de flotte</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ───────────── SUR LE TERRAIN ───────────── -->
+      <section class="field" aria-labelledby="field-title">
+        <div class="field__glow" aria-hidden="true"></div>
+        <div class="wrap field__head">
+          <div>
+            <p class="eyebrow" data-reveal><span class="eyebrow__bar"></span>Sur le terrain</p>
+            <h2 class="h2 h2--md" id="field-title" data-split>Des chantiers réels, <em>des équipes à nous.</em></h2>
+          </div>
+          <p class="field__note" data-reveal>Chaque intervention est réalisée par nos techniciens, avec notre matériel.</p>
+        </div>
+
+        <div class="deck" data-deck data-reveal>
+          <ul class="deck__track">
+            <li class="shot"><img src="/img/f-electricite.webp" alt="Armoire électrique de station-service" loading="lazy" width="360" height="450" draggable="false" /><div class="shot__cap"><i>01</i><span>Travaux électricité</span></div></li>
+            <li class="shot"><img src="/img/f-maintenance.webp" alt="Technicien en maintenance sur un distributeur" loading="lazy" width="360" height="450" draggable="false" /><div class="shot__cap"><i>02</i><span>Maintenance</span></div></li>
+            <li class="shot"><img src="/img/f-tuyauterie.webp" alt="Pose de tuyauterie carburant en tranchée" loading="lazy" width="360" height="450" draggable="false" /><div class="shot__cap"><i>03</i><span>Travaux tuyauterie</span></div></li>
+            <li class="shot"><img src="/img/f-atelier.webp" alt="Intervention d’un atelier mobile en station" loading="lazy" width="360" height="450" draggable="false" /><div class="shot__cap"><i>04</i><span>Atelier mobile</span></div></li>
+            <li class="shot"><img src="/img/f-travaux.webp" alt="Travaux de génie civil sur une piste de distribution" loading="lazy" width="360" height="450" draggable="false" /><div class="shot__cap"><i>05</i><span>Travaux</span></div></li>
+            <li class="shot"><img src="/img/f-equipement.webp" alt="Contrôle d’une cuve de stockage carburant" loading="lazy" width="360" height="450" draggable="false" /><div class="shot__cap"><i>06</i><span>Équipement station-service</span></div></li>
+          </ul>
+        </div>
+
+        <div class="deck__ctrl" data-reveal>
+          <button class="round" type="button" data-deck-prev aria-label="Photo précédente">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+          </button>
+          <p class="deck__count" aria-live="polite"><b id="deck-cur">01</b><span>/</span>06</p>
+          <button class="round" type="button" data-deck-next aria-label="Photo suivante">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ───────────── B2B ───────────── -->
+      <section class="b2b" id="b2b">
+        <div class="b2b__bg" aria-hidden="true">
+          <img src="/img/b2b.webp" srcset="/img/b2b-1200.webp 1200w, /img/b2b.webp 2400w" sizes="100vw" alt="" loading="lazy" data-parallax="8" />
+        </div>
+        <div class="b2b__shade" aria-hidden="true"></div>
+
+        <div class="wrap">
+          <header class="b2b__head">
+            <p class="eyebrow" data-reveal><span class="eyebrow__bar"></span>Solutions B2B &amp; gestion carburant</p>
+            <h2 class="h2" data-split>Votre station privée, <em>clé en main.</em></h2>
+            <p class="lead" data-reveal>
+              Pour les flottes et les sites industriels, nous mettons en place des stations carburant privées adaptées
+              à vos besoins&nbsp;: une solution complète qui inclut les équipements et toutes les installations
+              techniques associées.
+            </p>
+          </header>
+
+          <ol class="steps" aria-label="Étapes d’une station privée clé en main">
+            <li class="step glass" data-reveal data-spot>
+              <span class="step__n" aria-hidden="true">01</span>
+              <span class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="11" width="22" height="12" rx="6" /><path d="M11 11V8h10v3M9 23v3M23 23v3" /></svg></span>
+              <strong>Cuves carburant</strong>
+              <p>Fourniture et installation des cuves.</p>
+            </li>
+            <li class="step glass" data-reveal data-spot>
+              <span class="step__n" aria-hidden="true">02</span>
+              <span class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="5" width="13" height="22" rx="1.5" /><rect x="10" y="8.5" width="7" height="5" /><path d="M20 12h2.500a2 2 0 0 1 2 2v8a1.750 1.750 0 0 0 3.500 0V11l-3-3" /></svg></span>
+              <strong>Volucompteurs</strong>
+              <p>Installation des distributeurs.</p>
+            </li>
+            <li class="step glass" data-reveal data-spot>
+              <span class="step__n" aria-hidden="true">03</span>
+              <span class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11h12a5 5 0 0 1 5 5v0a5 5 0 0 0 5 5h2M13 8v6M19 18v6" /></svg></span>
+              <strong>Tuyauterie</strong>
+              <p>Réalisation des réseaux carburant.</p>
+            </li>
+            <li class="step glass" data-reveal data-spot>
+              <span class="step__n" aria-hidden="true">04</span>
+              <span class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 4 8 18h7l-1 10 10-14h-7l1-10Z" /></svg></span>
+              <strong>Électricité</strong>
+              <p>Mise en place des installations nécessaires.</p>
+            </li>
+            <li class="step glass" data-reveal data-spot>
+              <span class="step__n" aria-hidden="true">05</span>
+              <span class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26V6M5 26h22M10 21v-6M16 21V10M22 21v-8" /></svg></span>
+              <strong>Pilotage</strong>
+              <p>Système de gestion et suivi des consommations.</p>
+            </li>
+          </ol>
+
+          <div class="fms">
+            <div class="fms__intro" data-reveal>
+              <h3 class="h3">Systèmes de gestion</h3>
+              <p>Savoir qui consomme quoi, où et quand — depuis le siège.</p>
+            </div>
+            <ul class="fms__list">
+              <li class="glass" data-reveal data-spot>
+                <span class="tag">FMS</span>
+                <strong>Fuel Management Systems</strong>
+                <p>Pilotage centralisé de vos stocks et distributions.</p>
+              </li>
+              <li class="glass" data-reveal data-spot>
+                <span class="tag">RFID</span>
+                <strong>Solutions RFID pour flottes</strong>
+                <p>Identification automatique des véhicules de votre flotte.</p>
+              </li>
+              <li class="glass" data-reveal data-spot>
+                <span class="tag">Data</span>
+                <strong>Suivi des consommations</strong>
+                <p>Contrôle et traçabilité de chaque litre distribué.</p>
+              </li>
+              <li class="glass" data-reveal data-spot>
+                <span class="tag">4G / 5G</span>
+                <strong>Connexion site – siège</strong>
+                <p>Remontée des données en ADSL, 4G ou 5G.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── PRÉSENCE ───────────── -->
+      <section class="presence" id="presence">
+        <div class="presence__bg" aria-hidden="true">
+          <img src="/img/presence.webp" srcset="/img/presence-1200.webp 1200w, /img/presence.webp 2400w" sizes="100vw" alt="" loading="lazy" data-parallax="10" />
+        </div>
+        <div class="presence__shade" aria-hidden="true"></div>
+
+        <div class="wrap presence__grid">
+          <div class="presence__text">
+            <p class="eyebrow" data-reveal><span class="eyebrow__bar"></span>Présence nationale &amp; ateliers mobiles</p>
+            <h2 class="h2" data-split>Du détroit <em>au Sahara,</em> l’atelier vient à vous.</h2>
+            <p class="lead" data-reveal>
+              MOBIS ENERGY assure une couverture complète du territoire marocain, y compris les régions éloignées et
+              les provinces du Sud.
+            </p>
+
+            <ul class="perks">
+              <li class="glass" data-reveal data-spot>
+                <span class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21V9h15v12M18 13h6l5 5v3h-3M3 21h3M12 21h8" /><circle cx="9" cy="22" r="3" /><circle cx="23" cy="22" r="3" /></svg></span>
+                <strong>Véhicules équipés</strong>
+                <p>Des ateliers mobiles outillés pour les interventions techniques.</p>
+              </li>
+              <li class="glass" data-reveal data-spot>
+                <span class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="10" /><path d="M16 11v6l4 3M13 4h6" /></svg></span>
+                <strong>Disponibilité rapide</strong>
+                <p>Des équipes mobilisables au plus près de vos sites.</p>
+              </li>
+              <li class="glass" data-reveal data-spot>
+                <span class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 5a7 7 0 0 0-6.600 9.300L5 22.700 9.300 27l8.400-8.400A7 7 0 0 0 27 12l-4.500 4.500-4-4L23 8a7 7 0 0 0-3-3Z" /></svg></span>
+                <strong>Autonomie totale</strong>
+                <p>Tout le nécessaire à bord pour intervenir, même en zone isolée.</p>
+              </li>
+              <li class="glass" data-reveal data-spot>
+                <span class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8l8 8 5-5 11 11M28 15v7h-7" /></svg></span>
+                <strong>Moins de temps d’arrêt</strong>
+                <p>Une remise en service accélérée de vos installations.</p>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="map" data-reveal>
+            <div class="map__svg" id="map"></div>
+            <figcaption>
+              <span><i class="map__key map__key--hq"></i>Siège — Casablanca</span>
+              <span><i class="map__key"></i>Zones d’intervention (illustratif)</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ───────────── VALEUR AJOUTÉE ───────────── -->
+      <section class="values" aria-labelledby="values-title">
+        <div class="values__glow" aria-hidden="true"></div>
+
+        <div class="ticker" data-ticker aria-hidden="true">
+          <div class="ticker__track">
+            <span>Expertise technique</span>
+            <img src="/img/mark.svg" alt="" width="66" height="28" />
+            <span class="is-serif">Expérience terrain</span>
+            <img src="/img/mark.svg" alt="" width="66" height="28" />
+            <span>Multimarques</span>
+            <img src="/img/mark.svg" alt="" width="66" height="28" />
+            <span class="is-serif">Partout au Maroc</span>
+            <img src="/img/mark.svg" alt="" width="66" height="28" />
+          </div>
+        </div>
+
+        <div class="wrap">
+          <header class="values__head">
+            <p class="eyebrow" data-reveal><span class="eyebrow__bar"></span>Expertise &amp; valeur ajoutée</p>
+            <h2 class="h2" id="values-title" data-split>Ce qui fait <em>la différence.</em></h2>
+          </header>
+
+          <ul class="values__list">
+            <li class="value" data-reveal>
+              <span class="value__n">01</span>
+              <h3 class="value__title">
+                Expertise technique
+                <span class="pill"><img src="/img/terrain-volucompteur.webp" alt="" loading="lazy" /></span>
+                <em>stations-service</em>
+              </h3>
+              <p>Un métier, un seul&nbsp;: la station-service, dans toutes ses composantes techniques.</p>
+            </li>
+            <li class="value" data-reveal>
+              <span class="value__n">02</span>
+              <h3 class="value__title">
+                Expérience
+                <span class="pill"><img src="/img/terrain-site.webp" alt="" loading="lazy" /></span>
+                <em>terrain</em>
+              </h3>
+              <p>Des équipes rompues aux interventions sur site, en ville comme en zone éloignée.</p>
+            </li>
+            <li class="value" data-reveal>
+              <span class="value__n">03</span>
+              <h3 class="value__title">
+                Intervention
+                <span class="pill"><img src="/img/svc-produits-1200.webp" alt="" loading="lazy" /></span>
+                <em>multimarques</em>
+              </h3>
+              <p>Volucompteurs, pièces et équipements&nbsp;: nous intervenons sur toutes les marques.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ───────────── CONTACT ───────────── -->
+      <section class="contact" id="contact">
+        <div class="contact__bg" aria-hidden="true">
+          <img src="/img/contact.webp" srcset="/img/contact-1200.webp 1200w, /img/contact.webp 2400w" sizes="100vw" alt="" loading="lazy" data-parallax="8" />
+        </div>
+        <div class="contact__shade" aria-hidden="true"></div>
+
+        <div class="wrap contact__grid">
+          <div class="contact__text">
+            <p class="eyebrow" data-reveal><span class="eyebrow__bar"></span>Contact</p>
+            <h2 class="h2" data-split>Une panne, un projet&nbsp;? <em>Parlons-en.</em></h2>
+            <p class="lead" data-reveal>
+              Dépannage, contrat de maintenance, travaux ou station privée&nbsp;: décrivez votre besoin, nos équipes
+              reviennent vers vous rapidement.
+            </p>
+
+            <ul class="coords">
+              <li data-reveal>
+                <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2.500" /><path d="M11 18.500h2" /></svg></span>
+                <div><span>Mobile</span><a href="tel:+212661999541">+212 6 61 99 95 41</a></div>
+              </li>
+              <li data-reveal>
+                <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg></span>
+                <div><span>Fixe</span><a href="tel:+212529413830">+212 5 29 41 38 30</a></div>
+              </li>
+              <li data-reveal>
+                <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500" /><path d="m4 7 8 6 8-6" /></svg></span>
+                <div><span>E-mail</span><a href="mailto:i.snoussy@mobis-energy.ma">i.snoussy@mobis-energy.ma</a></div>
+              </li>
+              <li data-reveal>
+                <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z" /><circle cx="12" cy="9.500" r="2.500" /></svg></span>
+                <div><span>Adresse</span><address>12 Rue Saria Ben Zounam, 3<sup>e</sup> étage, Palmier<br />Casablanca — Maroc</address></div>
+              </li>
+            </ul>
+          </div>
+
+          <form class="form glass" id="form" data-reveal novalidate>
+            <p class="form__title">Demande d’intervention ou de devis</p>
+            <div class="form__row">
+              <label class="field-i">
+                <span>Nom complet *</span>
+                <input type="text" name="nom" autocomplete="name" required />
+              </label>
+              <label class="field-i">
+                <span>Société</span>
+                <input type="text" name="societe" autocomplete="organization" />
+              </label>
+            </div>
+            <div class="form__row">
+              <label class="field-i">
+                <span>Téléphone *</span>
+                <input type="tel" name="tel" autocomplete="tel" required />
+              </label>
+              <label class="field-i">
+                <span>E-mail</span>
+                <input type="email" name="email" autocomplete="email" />
+              </label>
+            </div>
+            <fieldset class="chips">
+              <legend>Votre besoin</legend>
+              <label><input type="radio" name="besoin" value="Maintenance / dépannage" checked /><span>Maintenance</span></label>
+              <label><input type="radio" name="besoin" value="Travaux électriques" /><span>Électricité</span></label>
+              <label><input type="radio" name="besoin" value="Tuyauterie" /><span>Tuyauterie</span></label>
+              <label><input type="radio" name="besoin" value="Produits et équipements" /><span>Produits</span></label>
+              <label><input type="radio" name="besoin" value="Station privée / FMS" /><span>Station privée / FMS</span></label>
+            </fieldset>
+            <label class="field-i">
+              <span>Votre message *</span>
+              <textarea name="message" rows="4" required></textarea>
+            </label>
+            <div class="form__foot">
+              <button class="btn btn--gold" type="submit" data-magnetic>
+                <span class="btn__label" data-text="Envoyer la demande"><span>Envoyer la demande</span></span>
+                <span class="btn__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500" /></svg></span>
+              </button>
+              <p class="form__note" id="form-note" role="status">Votre messagerie s’ouvrira avec la demande pré-remplie.</p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ───────────── FOOTER ───────────── -->
+    <footer class="footer">
+      <div class="footer__glow" aria-hidden="true"></div>
+
+      <div class="wrap footer__top">
+        <div class="footer__brand">
+          <img src="/img/logo.svg" alt="Mobis Energy" width="177" height="64" loading="lazy" />
+          <p>Solutions techniques pour stations-service et sites industriels, partout au Maroc.</p>
+          <a class="btn btn--gold btn--sm" href="#contact" data-magnetic>
+            <span class="btn__label" data-text="Demander une intervention"><span>Demander une intervention</span></span>
+            <span class="btn__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500" /></svg></span>
+          </a>
+        </div>
+
+        <nav class="footer__col" aria-label="Pied de page">
+          <p class="footer__h">Navigation</p>
+          <ul>
+            <li><a href="#apropos">À propos</a></li>
+            <li><a href="#expertises">Expertises</a></li>
+            <li><a href="#b2b">Solutions B2B</a></li>
+            <li><a href="#presence">Présence nationale</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="Expertises">
+          <p class="footer__h">Expertises</p>
+          <ul>
+            <li><a href="#expertises" data-panel="0">Maintenance &amp; services</a></li>
+            <li><a href="#expertises" data-panel="1">Travaux &amp; électricité</a></li>
+            <li><a href="#expertises" data-panel="2">Tuyauterie</a></li>
+            <li><a href="#expertises" data-panel="3">Produits &amp; équipements</a></li>
+            <li><a href="#b2b">Gestion carburant (FMS)</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <p class="footer__h">Contact</p>
+          <ul>
+            <li><a href="tel:+212661999541">+212 6 61 99 95 41</a></li>
+            <li><a href="tel:+212529413830">+212 5 29 41 38 30</a></li>
+            <li><a href="mailto:i.snoussy@mobis-energy.ma">i.snoussy@mobis-energy.ma</a></li>
+            <li><address>12 Rue Saria Ben Zounam, 3<sup>e</sup> étage, Palmier<br />Casablanca — Maroc</address></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="footer__bottom">
+          <span>© <span id="year">2026</span> MOBIS ENERGY — Tous droits réservés</span>
+          <span class="footer__time"><i aria-hidden="true"></i>Casablanca <b id="clock">--:--</b></span>
+          <a href="#top" class="footer__up" data-magnetic>
+            Haut de page
+            <span class="round round--sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__word" aria-hidden="true"><img src="/img/wordmark.svg" alt="" width="177" height="27" loading="lazy" /></div>
+    </footer>
+  </body>
+</html>

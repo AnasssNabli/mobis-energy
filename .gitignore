@@ -1,0 +1,9 @@
+node_modules
+dist
+
+# client source material, not needed by the site
+brand/
+
+.DS_Store
+*.log
+.vercel
