@@ -42,6 +42,19 @@ const scrollToTarget = (target, opts = {}) => {
 const nav = $('#nav');
 const burger = $('#burger');
 const menu = $('#menu');
+const dock = $('#dock');
+const contactSection = $('#contact');
+
+// phones: shows once the hero is passed, steps aside at the contact section and while the menu is open
+const updateDock = () => {
+  const on =
+    window.scrollY > window.innerHeight * 0.7 &&
+    contactSection.getBoundingClientRect().top > window.innerHeight * 0.6 &&
+    !menu.classList.contains('is-open');
+  if (on === dock.classList.contains('is-on')) return;
+  dock.classList.toggle('is-on', on);
+  dock.inert = !on;
+};
 
 const setMenu = (open) => {
   menu.classList.toggle('is-open', open);
@@ -51,6 +64,7 @@ const setMenu = (open) => {
   if (lenis) open ? lenis.stop() : lenis.start();
   document.documentElement.style.overflow = open ? 'hidden' : '';
   if (open) nav.classList.remove('is-hidden');
+  updateDock();
 };
 burger.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
 window.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
@@ -76,6 +90,7 @@ const onScroll = () => {
   if (y > window.innerHeight * 0.9 && goingDown) nav.classList.add('is-hidden');
   else if (goingUp || y < window.innerHeight * 0.9) nav.classList.remove('is-hidden');
   if (goingDown || goingUp) lastY = y;
+  updateDock();
 };
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
@@ -243,13 +258,6 @@ panels.forEach((panel, i) => {
   tab.addEventListener('click', () => {
     panelsTouched = true;
     setPanel(i);
-    // on the stacked (mobile) layout, keep the opened row in view once the previous one has collapsed
-    if (!desktop.matches) {
-      setTimeout(() => {
-        const top = panel.getBoundingClientRect().top;
-        if (top < 70) scrollToTarget(window.scrollY + top - 90, { duration: 0.8 });
-      }, 820);
-    }
   });
   tab.addEventListener('focus', () => {
     panelsTouched = true;
@@ -265,10 +273,45 @@ panels.forEach((panel, i) => {
   }
 });
 
+const xpCur = $('#xp-cur');
+let xpIndex = 0;
+let xpFrame = 0;
+const cardLeft = (i) => panels[i].offsetLeft - (parseFloat(getComputedStyle(panelsRoot).paddingLeft) || 0);
+const updateCards = () => {
+  xpFrame = 0;
+  if (desktop.matches) return;
+  const x = panelsRoot.scrollLeft;
+  let best = 0;
+  let bestD = Infinity;
+  panels.forEach((panel, i) => {
+    const d = Math.abs(cardLeft(i) - x) / panel.offsetWidth;
+    panel.style.setProperty('--d', Math.min(1, d).toFixed(3));
+    if (d < bestD) {
+      bestD = d;
+      best = i;
+    }
+  });
+  if (best !== xpIndex) {
+    xpIndex = best;
+    xpCur.textContent = pad2(best + 1);
+  }
+};
+const showCard = (i) => panelsRoot.scrollTo({ left: cardLeft(i), behavior: reduced ? 'auto' : 'smooth' });
+panelsRoot.addEventListener('scroll', () => (xpFrame ||= requestAnimationFrame(updateCards)), { passive: true });
+$('[data-xp-prev]').addEventListener('click', () => showCard(Math.max(0, xpIndex - 1)));
+$('[data-xp-next]').addEventListener('click', () => showCard(Math.min(panels.length - 1, xpIndex + 1)));
+desktop.addEventListener('change', () => {
+  panels.forEach((panel) => panel.style.removeProperty('--d'));
+  updateCards();
+});
+updateCards();
+
 $$('[data-panel]').forEach((a) =>
   a.addEventListener('click', () => {
+    const i = Number(a.dataset.panel);
     panelsTouched = true;
-    setPanel(Number(a.dataset.panel));
+    setPanel(i);
+    if (!desktop.matches) setTimeout(() => showCard(i), 900);
   }),
 );
 
@@ -279,6 +322,28 @@ if (!reduced) {
     if (panelsTouched || !panelsInView || !desktop.matches || document.hidden) return;
     setPanel((panelActive + 1) % panels.length);
   }, 5200);
+}
+
+/* ───────────── à propos: read more (phones) ───────────── */
+
+const readmore = $('.readmore');
+const aboutMore = $('#about-more');
+readmore.addEventListener('click', () => {
+  const open = readmore.getAttribute('aria-expanded') !== 'true';
+  readmore.setAttribute('aria-expanded', String(open));
+  aboutMore.classList.toggle('is-open', open);
+  $('span', readmore).textContent = open ? 'Réduire' : 'Lire la suite';
+  setTimeout(() => ScrollTrigger.refresh(), 850);
+});
+
+/* ───────────── valeur ajoutée: rows light up on touch screens ───────────── */
+
+if (!finePointer) {
+  const lit = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle('is-lit', e.isIntersecting)),
+    { rootMargin: '-46% 0px -46% 0px' },
+  );
+  $$('.value').forEach((row) => lit.observe(row));
 }
 
 /* ───────────── sur le terrain: 3D photo deck ───────────── */
@@ -566,7 +631,7 @@ if (reduced) {
     trigger: panelsRoot,
     start: 'top 84%',
     once: true,
-    onEnter: () => gsap.to(panels, { opacity: 1, y: 0, duration: 1.3, stagger: 0.1, ease: 'expo.out' }),
+    onEnter: () => gsap.to(panels, { opacity: 1, y: 0, duration: 1.3, stagger: 0.1, ease: 'expo.out', clearProps: 'opacity,transform' }),
   });
 
   // image parallax

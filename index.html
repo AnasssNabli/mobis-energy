@@ -61,16 +61,24 @@
     </header>
 
     <div class="menu" id="menu" aria-hidden="true">
+      <div class="menu__bg" aria-hidden="true"><img src="/img/hero-1200.webp" alt="" loading="lazy" /></div>
       <nav class="menu__links" aria-label="Menu mobile">
-        <a href="#apropos"><i>01</i>À propos</a>
-        <a href="#expertises"><i>02</i>Expertises</a>
-        <a href="#b2b"><i>03</i>Solutions B2B</a>
-        <a href="#presence"><i>04</i>Présence nationale</a>
-        <a href="#contact"><i>05</i>Contact</a>
+        <a href="#apropos" style="--i: 0"><i>01</i><span>À propos</span><b class="menu__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500" /></svg></b></a>
+        <a href="#expertises" style="--i: 1"><i>02</i><span>Expertises</span><b class="menu__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500" /></svg></b></a>
+        <a href="#b2b" style="--i: 2"><i>03</i><span>Solutions B2B</span><b class="menu__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500" /></svg></b></a>
+        <a href="#presence" style="--i: 3"><i>04</i><span>Présence</span><b class="menu__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500" /></svg></b></a>
+        <a href="#contact" style="--i: 4"><i>05</i><span>Contact</span><b class="menu__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500" /></svg></b></a>
       </nav>
       <div class="menu__foot">
-        <a href="tel:+212661999541">+212 6 61 99 95 41</a>
-        <a href="mailto:i.snoussy@mobis-energy.ma">i.snoussy@mobis-energy.ma</a>
+        <a class="btn btn--gold" href="#contact">
+          <span class="btn__label" data-text="Demander une intervention"><span>Demander une intervention</span></span>
+          <span class="btn__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500" /></svg></span>
+        </a>
+        <div class="menu__quick">
+          <a class="round" href="tel:+212661999541" aria-label="Appeler MOBIS ENERGY"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg></a>
+          <a class="round" href="mailto:i.snoussy@mobis-energy.ma" aria-label="Écrire à MOBIS ENERGY"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500" /><path d="m4 7 8 6 8-6" /></svg></a>
+          <p>Casablanca, Maroc<br />Interventions sur tout le territoire</p>
+        </div>
       </div>
     </div>
 
@@ -185,6 +193,7 @@
               expérience terrain, l’entreprise intervient dans la maintenance des équipements, les travaux électriques
               et de tuyauterie, ainsi que la fourniture d’équipements et de solutions de gestion du carburant.
             </p>
+            <div class="about__more" id="about-more">
             <div class="about__cols">
               <p data-reveal>
                 Grâce à une approche orientée performance et fiabilité, nous accompagnons les exploitants de
@@ -195,6 +204,10 @@
                 zones éloignées et les provinces du Sud, pour des interventions rapides et efficaces.
               </p>
             </div>
+            </div>
+            <button class="readmore" type="button" aria-expanded="false" aria-controls="about-more">
+              <span>Lire la suite</span><i aria-hidden="true"></i>
+            </button>
           </div>
 
           <figure class="collage" data-reveal>
@@ -345,6 +358,16 @@
               </div>
             </li>
           </ol>
+
+          <div class="deck__ctrl xp__ctrl">
+            <button class="round" type="button" data-xp-prev aria-label="Métier précédent">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+            </button>
+            <p class="deck__count" aria-live="polite"><b id="xp-cur">01</b><span>/</span>04</p>
+            <button class="round" type="button" data-xp-next aria-label="Métier suivant">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -710,5 +733,13 @@
 
       <div class="footer__word" aria-hidden="true"><img src="/img/wordmark.svg" alt="" width="177" height="27" loading="lazy" /></div>
     </footer>
+
+    <div class="dock" id="dock" inert>
+      <a class="round dock__call" href="tel:+212661999541" aria-label="Appeler MOBIS ENERGY"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg></a>
+      <a class="btn btn--gold dock__cta" href="#contact">
+        <span class="btn__label" data-text="Demander une intervention"><span>Demander une intervention</span></span>
+        <span class="btn__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500" /></svg></span>
+      </a>
+    </div>
   </body>
 </html>
