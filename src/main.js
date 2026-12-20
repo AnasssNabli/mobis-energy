@@ -117,6 +117,7 @@ navLinks.forEach((link) => {
     end: 'bottom 45%',
     onToggle: (self) => {
       link.classList.toggle('is-current', self.isActive);
+      $(`.menu__links a[href="${link.getAttribute('href')}"]`)?.classList.toggle('is-current', self.isActive);
       if (!links.matches(':hover')) restPill();
     },
   });
