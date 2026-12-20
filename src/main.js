@@ -174,11 +174,11 @@ const splitWords = (root) => {
 const buildMap = () => {
   const host = $('#map');
   if (!host) return;
-  const { w, h, d, cities } = MAP;
+  const { w, h, d, cities, line, south, soonAt } = MAP;
   const hq = cities.find((c) => c.hq);
 
   const routes = cities
-    .filter((c) => !c.hq)
+    .filter((c) => !c.hq && !c.soon)
     .map((c) => {
       const mx = (hq.x + c.x) / 2;
       const my = (hq.y + c.y) / 2;
@@ -198,12 +198,13 @@ const buildMap = () => {
       if (c.hq) {
         return `<g class="map-city map-city--hq"><circle class="map-pulse" cx="${c.x}" cy="${c.y}" r="6"/><circle class="map-pulse map-pulse--2" cx="${c.x}" cy="${c.y}" r="6"/><circle class="core" cx="${c.x}" cy="${c.y}" r="4.5"/>${label}</g>`;
       }
+      if (c.soon) return `<g class="map-city map-city--soon"><circle cx="${c.x}" cy="${c.y}" r="3"/>${label}</g>`;
       return `<g class="map-city"><circle cx="${c.x}" cy="${c.y}" r="2.6"/>${label}</g>`;
     })
     .join('');
 
   host.innerHTML = `
-    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Carte du Maroc : siège à Casablanca et zones d’intervention sur tout le territoire, du nord aux provinces du Sud">
+    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Carte du Maroc : siège à Casablanca, ateliers mobiles dans 9 des 12 régions, provinces du Sud bientôt couvertes">
       <defs>
         <pattern id="map-dots" width="6.5" height="6.5" patternUnits="userSpaceOnUse">
           <circle cx="1.4" cy="1.4" r="0.95" fill="rgba(243,241,234,.3)"/>
@@ -212,12 +213,27 @@ const buildMap = () => {
           <stop offset="0" stop-color="rgba(216,184,88,.16)"/>
           <stop offset="1" stop-color="rgba(216,184,88,.03)"/>
         </linearGradient>
+        <pattern id="map-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="1.1" height="6" fill="rgba(216,184,88,.34)"/>
+        </pattern>
+        <clipPath id="map-south"><path d="${south}"/></clipPath>
+        <clipPath id="map-land"><path d="${d}"/></clipPath>
       </defs>
       <path d="${d}" fill="url(#map-wash)"/>
       <path d="${d}" fill="url(#map-dots)"/>
+      <g clip-path="url(#map-south)">
+        <path d="${d}" fill="#0c0c0b" opacity=".62"/>
+        <path d="${d}" fill="url(#map-hatch)"/>
+      </g>
+      <path class="map-edge" d="${line}" clip-path="url(#map-land)"/>
       <path class="map-outline" d="${d}"/>
       <g class="map-routes">${routes}</g>
       <g class="map-cities">${dots}</g>
+      <g class="map-soon" transform="translate(${soonAt[0]} ${soonAt[1]})">
+        <rect x="-50" y="-14" width="100" height="28" rx="14"/>
+        <circle cx="-34" cy="0" r="3"/>
+        <text x="-24" y="3.6">Bientôt</text>
+      </g>
     </svg>`;
 };
 buildMap();
@@ -526,39 +542,116 @@ if (finePointer) {
   }
 }
 
-/* ───────────── form → pre-filled e-mail ───────────── */
+/* ───────────── form → sales inbox ───────────── */
+// Requests are delivered straight to the sales inbox through Web3Forms. Its access key (free, from
+// web3forms.com, public by design) is read from VITE_WEB3FORMS_KEY at build time. Without a key the
+// form falls back to opening the visitor's mail app with the request pre-filled.
 
+const SALES = 'sales@mobis-energy.ma';
+const FORM_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 const form = $('#form');
 const note = $('#form-note');
-form.addEventListener('submit', (e) => {
+const submit = $('button[type="submit"]', form);
+const done = $('.form__done', form);
+const setNote = (text, tone) => {
+  note.textContent = text;
+  note.className = tone ? `form__note is-${tone}` : 'form__note';
+};
+const setLabel = (btn, text) => {
+  const label = $('.btn__label', btn);
+  label.dataset.text = text;
+  label.firstElementChild.textContent = text;
+};
+const setSent = (sent) => {
+  form.classList.toggle('is-sent', sent);
+  [...form.children].forEach((el) => el !== done && (el.inert = sent));
+  done.inert = !sent;
+};
+setSent(false);
+if (!FORM_KEY) setNote('Votre messagerie s’ouvrira avec la demande pré-remplie.');
+
+const showDone = (name) => {
+  $('[data-done-name]', form).textContent = name ? `, ${name.split(/\s+/)[0]}` : '';
+  form.reset();
+  setNote('');
+  setSent(true);
+  $('.form__done-title', form).focus({ preventScroll: true });
+};
+$('[data-form-again]', form).addEventListener('click', () => {
+  setSent(false);
+  $('input[name="nom"]', form).focus({ preventScroll: true });
+});
+
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (form.classList.contains('is-sending')) return;
   const data = new FormData(form);
   let ok = true;
-  $$('[required]', form).forEach((input) => {
-    const bad = !String(data.get(input.name) || '').trim();
+  $$('[required], input[type="email"]', form).forEach((input) => {
+    const value = String(data.get(input.name) || '').trim();
+    const bad = (input.required && !value) || !input.validity.valid;
     input.closest('.field-i').classList.toggle('is-invalid', bad);
     if (bad && ok) input.focus();
     if (bad) ok = false;
   });
   if (!ok) {
-    note.textContent = 'Merci de renseigner les champs marqués d’un astérisque.';
-    note.className = 'form__note is-error';
+    setNote('Merci de renseigner les champs marqués d’un astérisque (et un e-mail valide).', 'error');
     return;
   }
+
+  const nom = String(data.get('nom')).trim();
+  const societe = String(data.get('societe') || '').trim();
+  const tel = String(data.get('tel')).trim();
+  const email = String(data.get('email') || '').trim();
   const besoin = data.get('besoin');
-  const body = [
-    `Nom : ${data.get('nom')}`,
-    `Société : ${data.get('societe') || '—'}`,
-    `Téléphone : ${data.get('tel')}`,
-    `E-mail : ${data.get('email') || '—'}`,
-    `Besoin : ${besoin}`,
-    '',
-    data.get('message'),
-  ].join('\n');
-  const href = `mailto:i.snoussy@mobis-energy.ma?subject=${encodeURIComponent(`Demande site web — ${besoin}`)}&body=${encodeURIComponent(body)}`;
-  window.location.href = href;
-  note.textContent = 'Votre messagerie s’ouvre : il ne reste qu’à envoyer. Sinon, appelez-nous au +212 6 61 99 95 41.';
-  note.className = 'form__note is-ok';
+  const message = String(data.get('message')).trim();
+  const subject = `Demande site web — ${besoin} — ${nom}${societe ? ` (${societe})` : ''}`;
+
+  // only bots tick the hidden box: pretend it went through
+  if (data.get('botcheck')) return showDone(nom);
+
+  if (!FORM_KEY) {
+    const body = [`Nom : ${nom}`, `Société : ${societe || '—'}`, `Téléphone : ${tel}`, `E-mail : ${email || '—'}`, `Besoin : ${besoin}`, '', message].join('\n');
+    window.location.href = `mailto:${SALES}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setNote('Votre messagerie s’ouvre : il ne reste qu’à envoyer. Sinon, appelez-nous au +212 6 61 99 95 41.', 'ok');
+    return;
+  }
+
+  form.classList.add('is-sending');
+  form.setAttribute('aria-busy', 'true');
+  submit.disabled = true;
+  setLabel(submit, 'Envoi en cours…');
+  setNote('');
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: FORM_KEY,
+        subject,
+        from_name: 'Site MOBIS ENERGY',
+        ...(email && { replyto: email }),
+        Nom: nom,
+        Société: societe || '—',
+        Téléphone: tel,
+        'E-mail': email || '—',
+        Besoin: besoin,
+        Message: message,
+      }),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || !out.success) throw new Error(out.message || `HTTP ${res.status}`);
+    showDone(nom);
+  } catch (err) {
+    console.error('Envoi du formulaire :', err);
+    note.className = 'form__note is-error';
+    note.innerHTML = `L’envoi n’a pas abouti. Réessayez, ou écrivez-nous à <a href="mailto:${SALES}">${SALES}</a>.`;
+  } finally {
+    form.classList.remove('is-sending');
+    form.removeAttribute('aria-busy');
+    submit.disabled = false;
+    setLabel(submit, 'Envoyer la demande');
+  }
 });
 form.addEventListener('input', (e) => e.target.closest('.field-i')?.classList.remove('is-invalid'));
 
@@ -623,6 +716,19 @@ if (reduced) {
       onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, stagger: 0.08, ease: 'expo.out' }),
     },
   );
+
+  // phones: the grouped glass panels rise first, then their rows follow
+  if (window.matchMedia('(max-width: 620px)').matches) {
+    $$('.m-group').forEach((group) => {
+      gsap.set(group, { opacity: 0, y: 40, scale: 0.97 });
+      ScrollTrigger.create({
+        trigger: group,
+        start: 'top 94%',
+        once: true,
+        onEnter: () => gsap.to(group, { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: 'expo.out', clearProps: 'transform,opacity' }),
+      });
+    });
+  }
 
   // panels rise one after the other
   gsap.set(panelsRoot, { opacity: 1, y: 0 });
