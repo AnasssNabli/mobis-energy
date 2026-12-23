@@ -103,7 +103,7 @@ onScroll();
 
 // sliding highlight: follows the hovered link, rests on the section in view
 const links = $('.nav__links');
-const navLinks = $$('a', links);
+const navLinks = $$(':scope > a', links);
 const movePill = (link) => {
   if (!link) return links.style.setProperty('--o', 0);
   links.style.setProperty('--x', `${link.offsetLeft}px`);
@@ -665,7 +665,6 @@ setInterval(tick, 20000);
 
 const langMenu = $('[data-lang-menu]');
 const langBtn = $('.lang__btn', langMenu);
-$('[data-lang-code]', langMenu).textContent = { fr: 'FR', en: 'EN', ar: 'ع' }[lang];
 const setLangMenu = (open) => {
   langMenu.classList.toggle('is-open', open);
   langBtn.setAttribute('aria-expanded', String(open));
