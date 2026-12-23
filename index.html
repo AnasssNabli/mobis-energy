@@ -19,6 +19,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="image" href="/img/hero.webp" imagesrcset="/img/hero-1200.webp 1200w, /img/hero.webp 2400w" imagesizes="120vw" />
     <script>
+      // Language before first paint (French is the page's own text; English/Arabic are swapped in by the bundle).
+      (function () {
+        var d = document.documentElement, l = null;
+        try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang'); } catch (e) {}
+        if (l === 'en' || l === 'ar') {
+          d.lang = l; if (l === 'ar') d.dir = 'rtl';
+          d.classList.add('i18n-wait');
+          setTimeout(function () { d.classList.remove('i18n-wait'); }, 2500);
+        }
+      })();
       // Gate entrance animations behind JS; fail open if the bundle never boots.
       document.documentElement.classList.add('js');
       setTimeout(function () {
@@ -49,6 +59,13 @@
           <a href="#contact">Contact</a>
         </nav>
 
+        <div class="nav__end">
+        <div class="lang" data-lang-menu>
+          <button class="lang__btn" type="button" aria-expanded="false" aria-label="Langue" aria-haspopup="true">
+            <span class="lang__globe" aria-hidden="true">🌐</span><b data-lang-code>FR</b>
+          </button>
+          <div class="lang__list"><a href="?lang=fr" data-lang="fr" hreflang="fr" lang="fr">Français</a><a href="?lang=en" data-lang="en" hreflang="en" lang="en">English</a><a href="?lang=ar" data-lang="ar" hreflang="ar" lang="ar" dir="rtl">العربية</a></div>
+        </div>
         <a class="btn btn--gold btn--sm nav__cta" href="#contact" data-magnetic>
           <span class="btn__label" data-text="Nous contacter"><span>Nous contacter</span></span>
         </a>
@@ -57,6 +74,7 @@
           <span class="burger__txt" aria-hidden="true"><span>Menu</span><span>Fermer</span></span>
           <span class="burger__ico" aria-hidden="true"><i></i><i></i></span>
         </button>
+        </div>
       </div>
     </header>
 
@@ -70,6 +88,9 @@
         <a href="#contact" style="--i: 4"><i>05</i><span>Contact</span><em class="menu__cap" aria-hidden="true">Devis &amp; appel</em></a>
       </nav>
       <div class="menu__foot">
+        <div class="menu__lang" role="group" aria-label="Langue">
+          <span class="menu__globe" aria-hidden="true">🌐</span><a href="?lang=fr" data-lang="fr" hreflang="fr" lang="fr">Français</a><a href="?lang=en" data-lang="en" hreflang="en" lang="en">English</a><a href="?lang=ar" data-lang="ar" hreflang="ar" lang="ar" dir="rtl">العربية</a>
+        </div>
         <a class="btn btn--gold" href="#contact">
           <span class="btn__label" data-text="Demander une intervention"><span>Demander une intervention</span></span>
         </a>
@@ -320,7 +341,7 @@
                   <h3 class="panel__title">Tuyauterie</h3>
                   <p class="panel__lead">Des réseaux carburant étanches, conformes et durables, de la fourniture aux essais.</p>
                   <ul class="panel__list">
-                    <li>Fourniture de tuyauterie en PEHD (KPS et NUPI)</li>
+                    <li>Fourniture de tuyauterie en PEHD</li>
                     <li>Conception et réalisation des réseaux de tuyauterie carburant</li>
                     <li>Accessoires&nbsp;: vannes, filtres, clapets, raccords…</li>
                     <li>Tests d’étanchéité et mise en service des réseaux</li>
@@ -350,7 +371,7 @@
                     <li>Consommables&nbsp;: pistolets, flexibles, raccords, filtres, clapets</li>
                     <li>Servicing&nbsp;: compresseurs, vidangeurs, bornes d’air, machines à laver</li>
                     <li>Équipements pour stations privées et solutions B2B</li>
-                    <li>Systèmes de gestion carburant (FMS) et gestion de flotte</li>
+                    <li>Systèmes de gestion carburant (SGC) et gestion de flotte</li>
                   </ul>
                 </div>
               </div>
@@ -407,12 +428,11 @@
 
         <div class="deck" data-deck data-reveal>
           <ul class="deck__track">
-            <li class="shot"><img src="/img/f-electricite.webp" alt="Armoire électrique de station-service" loading="lazy" width="360" height="450" draggable="false" /><div class="shot__cap"><i>01</i><span>Travaux électricité</span></div></li>
-            <li class="shot"><img src="/img/f-maintenance.webp" alt="Technicien en maintenance sur un distributeur" loading="lazy" width="360" height="450" draggable="false" /><div class="shot__cap"><i>02</i><span>Maintenance</span></div></li>
-            <li class="shot"><img src="/img/f-tuyauterie.webp" alt="Pose de tuyauterie carburant en tranchée" loading="lazy" width="360" height="450" draggable="false" /><div class="shot__cap"><i>03</i><span>Travaux tuyauterie</span></div></li>
-            <li class="shot"><img src="/img/f-atelier.webp" alt="Intervention d’un atelier mobile en station" loading="lazy" width="360" height="450" draggable="false" /><div class="shot__cap"><i>04</i><span>Atelier mobile</span></div></li>
-            <li class="shot"><img src="/img/f-travaux.webp" alt="Travaux de génie civil sur une piste de distribution" loading="lazy" width="360" height="450" draggable="false" /><div class="shot__cap"><i>05</i><span>Travaux</span></div></li>
-            <li class="shot"><img src="/img/f-equipement.webp" alt="Contrôle d’une cuve de stockage carburant" loading="lazy" width="360" height="450" draggable="false" /><div class="shot__cap"><i>06</i><span>Équipement station-service</span></div></li>
+            <li class="shot"><img src="/img/f-electricite.webp" alt="Armoire électrique de station-service" loading="lazy" width="720" height="900" draggable="false" /><div class="shot__cap"><i>01</i><span>Travaux électricité</span></div></li>
+            <li class="shot"><img src="/img/f-maintenance.webp" alt="Technicien en maintenance sur un distributeur" loading="lazy" width="720" height="900" draggable="false" /><div class="shot__cap"><i>02</i><span>Maintenance</span></div></li>
+            <li class="shot"><img src="/img/f-atelier.webp" alt="Fourgon atelier mobile MOBIS ENERGY sur une station-service" loading="lazy" width="720" height="900" draggable="false" /><div class="shot__cap"><i>03</i><span>Atelier mobile</span></div></li>
+            <li class="shot"><img src="/img/f-travaux.webp" alt="Travaux de tuyauterie carburant sur une piste de distribution" loading="lazy" width="720" height="900" draggable="false" /><div class="shot__cap"><i>04</i><span>Travaux tuyauterie</span></div></li>
+            <li class="shot"><img src="/img/f-equipement.webp" alt="Contrôle d’une cuve de stockage carburant" loading="lazy" width="720" height="900" draggable="false" /><div class="shot__cap"><i>05</i><span>Équipement station-service</span></div></li>
           </ul>
         </div>
 
@@ -420,7 +440,7 @@
           <button class="round" type="button" data-deck-prev aria-label="Photo précédente">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
           </button>
-          <p class="deck__count" aria-live="polite"><b id="deck-cur">01</b><span>/</span>06</p>
+          <p class="deck__count" aria-live="polite"><b id="deck-cur">01</b><span>/</span>05</p>
           <button class="round" type="button" data-deck-next aria-label="Photo suivante">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
           </button>
@@ -485,8 +505,8 @@
             </div>
             <ul class="fms__list m-group">
               <li class="glass" data-reveal data-spot>
-                <span class="tag">FMS</span>
-                <strong>Fuel Management Systems</strong>
+                <span class="tag">SGC</span>
+                <strong>Système de Gestion de Carburant</strong>
                 <p>Pilotage centralisé de vos stocks et distributions.</p>
               </li>
               <li class="glass" data-reveal data-spot>
@@ -587,7 +607,7 @@
             <li class="value" data-reveal>
               <span class="value__n">01</span>
               <h3 class="value__title">
-                Expertise technique
+                Support technique
                 <span class="pill"><img src="/img/terrain-volucompteur.webp" alt="" loading="lazy" /></span>
                 <em><span class="nb">stations-service</span></em>
               </h3>
@@ -646,7 +666,11 @@
               </li>
               <li data-reveal>
                 <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z" /><circle cx="12" cy="9.500" r="2.500" /></svg></span>
-                <div><span>Adresse</span><address>12 Rue Saria Ben Zounam, 3<sup>e</sup> étage, Palmier<br />Casablanca — Maroc</address></div>
+                <div><span>Adresse</span><address><bdi dir="ltr">12 Rue Saria Ben Zounam, 3<sup>e</sup> étage, Palmier</bdi><br />Casablanca — Maroc</address></div>
+              </li>
+              <li data-reveal>
+                <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.700 6.300a4 4 0 0 0-5.400 5.200L3 17.800 6.200 21l6.300-6.300a4 4 0 0 0 5.200-5.400l-2.600 2.600-2.500-.5-.5-2.500 2.600-2.600Z" /></svg></span>
+                <div><span>Atelier</span><address>59 boulevard Moukhtar Soussi<br />Mohammedia — Maroc</address></div>
               </li>
             </ul>
           </div>
@@ -680,7 +704,7 @@
               <label><input type="radio" name="besoin" value="Tuyauterie" /><span>Tuyauterie</span></label>
               <label><input type="radio" name="besoin" value="Produits et équipements" /><span>Produits</span></label>
               <label><input type="radio" name="besoin" value="Rénovation / remise en état" /><span>Rénovation</span></label>
-              <label><input type="radio" name="besoin" value="Station privée / FMS" /><span>Station privée / FMS</span></label>
+              <label><input type="radio" name="besoin" value="Station privée / SGC" /><span>Station privée / SGC</span></label>
             </fieldset>
             <label class="field-i">
               <span>Votre message *</span>
@@ -739,7 +763,7 @@
             <li><a href="#expertises" data-panel="2">Tuyauterie</a></li>
             <li><a href="#expertises" data-panel="3">Produits &amp; équipements</a></li>
             <li><a href="#expertises" data-panel="4">Rénovation &amp; remise en état</a></li>
-            <li><a href="#b2b">Gestion carburant (FMS)</a></li>
+            <li><a href="#b2b">Gestion carburant (SGC)</a></li>
           </ul>
         </nav>
 
@@ -749,7 +773,8 @@
             <li><a href="tel:+212661999541">+212 6 61 99 95 41</a></li>
             <li><a href="tel:+212529413830">+212 5 29 41 38 30</a></li>
             <li><a href="mailto:sales@mobis-energy.ma">sales@mobis-energy.ma</a></li>
-            <li><address>12 Rue Saria Ben Zounam, 3<sup>e</sup> étage, Palmier<br />Casablanca — Maroc</address></li>
+            <li><address><bdi dir="ltr">12 Rue Saria Ben Zounam, 3<sup>e</sup> étage, Palmier</bdi><br />Casablanca — Maroc</address></li>
+            <li><address>Atelier&nbsp;: 59 boulevard Moukhtar Soussi<br />Mohammedia — Maroc</address></li>
           </ul>
         </div>
       </div>

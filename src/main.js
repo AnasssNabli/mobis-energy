@@ -8,9 +8,15 @@ import './style.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+import '@fontsource-variable/noto-kufi-arabic/wght.css';
 import { MAP } from './map-data.js';
+import { lang, t, translatePage } from './i18n.js';
 
 gsap.registerPlugin(ScrollTrigger);
+translatePage();
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -60,7 +66,7 @@ const setMenu = (open) => {
   menu.classList.toggle('is-open', open);
   menu.setAttribute('aria-hidden', String(!open));
   burger.setAttribute('aria-expanded', String(open));
-  burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  burger.setAttribute('aria-label', t(open ? 'Fermer le menu' : 'Ouvrir le menu'));
   if (lenis) open ? lenis.stop() : lenis.start();
   document.documentElement.style.overflow = open ? 'hidden' : '';
   if (open) nav.classList.remove('is-hidden');
@@ -175,7 +181,7 @@ const splitWords = (root) => {
 const buildMap = () => {
   const host = $('#map');
   if (!host) return;
-  const { w, h, d, cities, line, south, soonAt } = MAP;
+  const { w, h, d, cities, soonAt } = MAP;
   const hq = cities.find((c) => c.hq);
 
   const routes = cities
@@ -195,7 +201,7 @@ const buildMap = () => {
   const dots = cities
     .map((c) => {
       const east = c.side === 'e';
-      const label = `<text x="${c.x + (east ? 10 : -10)}" y="${c.y + 3.6}" text-anchor="${east ? 'start' : 'end'}">${c.name}</text>`;
+      const label = `<text x="${c.x + (east ? 10 : -10)}" y="${c.y + 3.6}" text-anchor="${east ? 'start' : 'end'}">${t(c.name)}</text>`;
       if (c.hq) {
         return `<g class="map-city map-city--hq"><circle class="map-pulse" cx="${c.x}" cy="${c.y}" r="6"/><circle class="map-pulse map-pulse--2" cx="${c.x}" cy="${c.y}" r="6"/><circle class="core" cx="${c.x}" cy="${c.y}" r="4.5"/>${label}</g>`;
       }
@@ -205,7 +211,7 @@ const buildMap = () => {
     .join('');
 
   host.innerHTML = `
-    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Carte du Maroc : siège à Casablanca, ateliers mobiles dans 9 des 12 régions, provinces du Sud bientôt couvertes">
+    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${t('Carte du Maroc : siège à Casablanca, ateliers mobiles dans 9 des 12 régions, provinces du Sud bientôt couvertes')}">
       <defs>
         <pattern id="map-dots" width="6.5" height="6.5" patternUnits="userSpaceOnUse">
           <circle cx="1.4" cy="1.4" r="0.95" fill="rgba(243,241,234,.3)"/>
@@ -214,26 +220,16 @@ const buildMap = () => {
           <stop offset="0" stop-color="rgba(216,184,88,.16)"/>
           <stop offset="1" stop-color="rgba(216,184,88,.03)"/>
         </linearGradient>
-        <pattern id="map-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="1.1" height="6" fill="rgba(216,184,88,.34)"/>
-        </pattern>
-        <clipPath id="map-south"><path d="${south}"/></clipPath>
-        <clipPath id="map-land"><path d="${d}"/></clipPath>
       </defs>
       <path d="${d}" fill="url(#map-wash)"/>
       <path d="${d}" fill="url(#map-dots)"/>
-      <g clip-path="url(#map-south)">
-        <path d="${d}" fill="#0c0c0b" opacity=".62"/>
-        <path d="${d}" fill="url(#map-hatch)"/>
-      </g>
-      <path class="map-edge" d="${line}" clip-path="url(#map-land)"/>
       <path class="map-outline" d="${d}"/>
       <g class="map-routes">${routes}</g>
       <g class="map-cities">${dots}</g>
       <g class="map-soon" transform="translate(${soonAt[0]} ${soonAt[1]})">
         <rect x="-50" y="-14" width="100" height="28" rx="14"/>
         <circle cx="-34" cy="0" r="3"/>
-        <text x="-24" y="3.6">Bientôt</text>
+        <text x="-24" y="3.6">${t('Bientôt')}</text>
       </g>
     </svg>`;
 };
@@ -349,7 +345,7 @@ readmore.addEventListener('click', () => {
   const open = readmore.getAttribute('aria-expanded') !== 'true';
   readmore.setAttribute('aria-expanded', String(open));
   aboutMore.classList.toggle('is-open', open);
-  $('span', readmore).textContent = open ? 'Réduire' : 'Lire la suite';
+  $('span', readmore).textContent = t(open ? 'Réduire' : 'Lire la suite');
   setTimeout(() => ScrollTrigger.refresh(), 850);
 });
 
@@ -569,10 +565,10 @@ const setSent = (sent) => {
   done.inert = !sent;
 };
 setSent(false);
-if (!FORM_KEY) setNote('Votre messagerie s’ouvrira avec la demande pré-remplie.');
+if (!FORM_KEY) setNote(t('Votre messagerie s’ouvrira avec la demande pré-remplie.'));
 
 const showDone = (name) => {
-  $('[data-done-name]', form).textContent = name ? `, ${name.split(/\s+/)[0]}` : '';
+  $('[data-done-name]', form).textContent = name ? `${lang === 'ar' ? '، ' : ', '}${name.split(/\s+/)[0]}` : '';
   form.reset();
   setNote('');
   setSent(true);
@@ -596,7 +592,7 @@ form.addEventListener('submit', async (e) => {
     if (bad) ok = false;
   });
   if (!ok) {
-    setNote('Merci de renseigner les champs marqués d’un astérisque (et un e-mail valide).', 'error');
+    setNote(t('Merci de renseigner les champs marqués d’un astérisque (et un e-mail valide).'), 'error');
     return;
   }
 
@@ -614,14 +610,14 @@ form.addEventListener('submit', async (e) => {
   if (!FORM_KEY) {
     const body = [`Nom : ${nom}`, `Société : ${societe || '—'}`, `Téléphone : ${tel}`, `E-mail : ${email || '—'}`, `Besoin : ${besoin}`, '', message].join('\n');
     window.location.href = `mailto:${SALES}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setNote('Votre messagerie s’ouvre : il ne reste qu’à envoyer. Sinon, appelez-nous au +212 6 61 99 95 41.', 'ok');
+    setNote(t('Votre messagerie s’ouvre : il ne reste qu’à envoyer. Sinon, appelez-nous au +212 6 61 99 95 41.'), 'ok');
     return;
   }
 
   form.classList.add('is-sending');
   form.setAttribute('aria-busy', 'true');
   submit.disabled = true;
-  setLabel(submit, 'Envoi en cours…');
+  setLabel(submit, t('Envoi en cours…'));
   setNote('');
   try {
     const res = await fetch('https://api.web3forms.com/submit', {
@@ -646,12 +642,12 @@ form.addEventListener('submit', async (e) => {
   } catch (err) {
     console.error('Envoi du formulaire :', err);
     note.className = 'form__note is-error';
-    note.innerHTML = `L’envoi n’a pas abouti. Réessayez, ou écrivez-nous à <a href="mailto:${SALES}">${SALES}</a>.`;
+    note.innerHTML = `${t('L’envoi n’a pas abouti. Réessayez, ou écrivez-nous à')} <a href="mailto:${SALES}" dir="ltr">${SALES}</a>.`;
   } finally {
     form.classList.remove('is-sending');
     form.removeAttribute('aria-busy');
     submit.disabled = false;
-    setLabel(submit, 'Envoyer la demande');
+    setLabel(submit, t('Envoyer la demande'));
   }
 });
 form.addEventListener('input', (e) => e.target.closest('.field-i')?.classList.remove('is-invalid'));
@@ -660,10 +656,26 @@ $('#year').textContent = new Date().getFullYear();
 
 // local time at the head office
 const clock = $('#clock');
-const clockFmt = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Africa/Casablanca', hour: '2-digit', minute: '2-digit' });
+const clockFmt = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-MA' : lang === 'en' ? 'en-GB' : 'fr-FR', { timeZone: 'Africa/Casablanca', hour: '2-digit', minute: '2-digit' });
 const tick = () => (clock.textContent = clockFmt.format(new Date()));
 tick();
 setInterval(tick, 20000);
+
+/* ───────────── language picker ───────────── */
+
+const langMenu = $('[data-lang-menu]');
+const langBtn = $('.lang__btn', langMenu);
+$('[data-lang-code]', langMenu).textContent = { fr: 'FR', en: 'EN', ar: 'ع' }[lang];
+const setLangMenu = (open) => {
+  langMenu.classList.toggle('is-open', open);
+  langBtn.setAttribute('aria-expanded', String(open));
+};
+langBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  setLangMenu(!langMenu.classList.contains('is-open'));
+});
+document.addEventListener('click', (e) => !langMenu.contains(e.target) && setLangMenu(false));
+window.addEventListener('keydown', (e) => e.key === 'Escape' && setLangMenu(false));
 
 /* ───────────── motion ───────────── */
 
